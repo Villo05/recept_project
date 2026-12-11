@@ -1,6 +1,6 @@
 import type { KategoriaType } from "../types/KategoriaType";
 
-const API_URL = "http://localhost:8000/api/kategoriak";
+const API_URL = "http://127.0.0.1:8000/api/kategoriak";
 
 export async function getKategoriak(): Promise<KategoriaType[]> {
   return fetch(API_URL).then((response) => {

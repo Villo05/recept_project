@@ -1,6 +1,6 @@
 import type { ReceptType } from "../types/ReceptType";
 
-const API_URL = "http://localhost:8000/api/receptek";
+const API_URL = "http://127.0.0.1:8000/api/receptek";
 
 export type NewReceptType = Omit<ReceptType, "id">;
 
