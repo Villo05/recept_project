@@ -1,0 +1,30 @@
+type Query {
+    kategoriak: [Kategoria!]! @all
+    receptek(kat_id: Int @eq): [Recept!]! @all
+}
+
+type Mutation {
+    createRecept(
+        nev: String! @rules(apply: ["max:255"])
+        kat_id: Int! @rules(apply: ["exists:kategorias,id"])
+        kep_eleresi_ut: String! @rules(apply: ["max:255"])
+        leiras: String! @rules(apply: ["max:255"])
+    ): Recept! @create
+
+    deleteRecept(id: ID! @whereKey): Recept @delete
+}
+
+type Kategoria {
+    id: Int!
+    nev: String!
+}
+
+type Recept {
+    id: Int!
+    nev: String!
+    kat_id: Int!
+    kep_eleresi_ut: String!
+    leiras: String!
+    datum: String
+    kategoria: Kategoria! @belongsTo
+}

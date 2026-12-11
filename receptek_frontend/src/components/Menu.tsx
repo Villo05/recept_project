@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { KategoriaType } from "../types/KategoriaType";
-import { getKategoriak } from "../services/kategoriaService";
+import { getKategoriak } from "../services/KategoriaService";
 
 interface MenuProps {
   kivalasztottKatId: number | "";
